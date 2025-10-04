@@ -1,0 +1,35 @@
+:root{--bg:#fff7f6;--ink:#2b2b2b;--accent:#d62b2b;--accent-2:#ffc9c9;--paper:#fff;--shadow:0 10px 30px rgba(0,0,0,.1);--radius:16px}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:'Trebuchet MS','Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}
+#app{min-height:100%;display:grid}.screen{display:none;padding:clamp(16px,4vw,32px)}.screen.active{display:block}
+.paper{background:var(--paper);border-radius:var(--radius);padding:clamp(16px,4vw,32px);box-shadow:var(--shadow)}
+.title{font-size:clamp(40px,8vw,64px);line-height:.9;margin:0 0 8px}.title span{color:var(--accent)}.subtitle{margin:0 0 20px;opacity:.8}.subtitle .date{font-weight:700;color:var(--accent)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:12px 18px;border-radius:999px;border:2px solid var(--accent);background:var(--paper);color:var(--accent);font-weight:700;cursor:pointer;transition:transform .06s ease, background .2s ease, color .2s ease}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(1px)}.btn.primary{background:var(--accent);color:#fff}.btn.ghost{background:transparent}
+.topbar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;margin-bottom:12px}.topbar h2{margin:0}.back{border:none;background:none;color:var(--accent);font-weight:700;cursor:pointer}
+.tiny{opacity:.7;font-size:.9rem}.centered{text-align:center}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--paper);aspect-ratio:1/1;border-radius:24px;border:2px dashed var(--accent-2);display:grid;place-items:center;gap:8px;box-shadow:var(--shadow);cursor:pointer}.card span{font-weight:700}
+.icon{width:54%;height:54%;background:radial-gradient(circle at 30% 30%,#fff,#ffe9e9);border-radius:16%;position:relative}
+.i-photo::after{content:"";position:absolute;inset:18% 18% 18% 18%;background:linear-gradient(#b43,#b43) 0 70%/100% 35% no-repeat,linear-gradient(135deg,#9bd27f 0 50%,#77b7ff 50% 100%) 0 0/100% 70% no-repeat;border-radius:6px}
+.i-bouquet::after{content:"💐";position:absolute;inset:0;display:grid;place-items:center;font-size:64px}
+.i-letter::after{content:"✉️";position:absolute;inset:0;display:grid;place-items:center;font-size:64px}
+.i-lock::after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:64px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}.gallery button{padding:0;border:none;background:transparent;cursor:pointer}.gallery img{width:100%;height:100%;object-fit:cover;border-radius:16px;box-shadow:var(--shadow)}
+dialog#lightbox{border:none;padding:0;background:rgba(0,0,0,.7)}#lightbox::backdrop{background:rgba(0,0,0,.6)}#lightbox img{max-width:92vw;max-height:80vh;display:block;margin:10vh auto 0;border-radius:12px}#lightbox-close{position:fixed;top:12px;right:12px;font-size:28px;border:none;background:#fff;border-radius:999px;width:44px;height:44px;cursor:pointer}
+/* Bouquet */
+.bouquet-wrap{display:grid;place-items:center;gap:16px}.bouquet{width:min(520px,90vw)}
+.wrap{fill:url(#wrapGrad)}.ribbon{stroke:#ffd8e1;stroke-width:8;stroke-linecap:round}
+.stems path{stroke:#2e7d32;stroke-width:5;fill:none}
+.leaves path{fill:#3a9c59;opacity:.85}
+.petal{fill:url(#petalPink)} .tulipPetal{fill:url(#tulipRed)} .center{fill:#ffe066}
+/* initial compact pose for petals */
+.flowers .rose, .flowers .tulip {transform:translateY(20px) scale(.6) rotate(-10deg); opacity:.9; filter:drop-shadow(0 6px 8px rgba(0,0,0,.15)); transform-origin:140px 140px;}
+/* bloom animation */
+.flowers.bloom .rose, .flowers.bloom .tulip {animation:bloom .8s cubic-bezier(.2,.6,.2,1) forwards}
+.flowers.bloom .f2 {animation-delay:.08s} .flowers.bloom .f3 {animation-delay:.16s} .flowers.bloom .f4 {animation-delay:.24s}
+@keyframes bloom {to {transform:translateY(0) scale(1) rotate(0); opacity:1}}
+.letter{white-space:pre-wrap;line-height:1.6;font-size:1.05rem}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}.heart{position:absolute;top:-10vh;font-size:18px;animation:fall linear forwards}@keyframes fall{to{transform:translateY(120vh) rotate(360deg);opacity:.2}}
+.secret{display:flex;gap:8px;justify-content:center}.secret input{padding:10px 14px;border:2px solid var(--accent);border-radius:10px}.hidden{display:none}
+@media (min-width:860px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.paper{padding:40px 56px}}

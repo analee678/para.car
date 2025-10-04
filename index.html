@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Para Car ♡</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="hearts"></div>
+  <main id="app">
+    <section class="screen active" id="screen-landing">
+      <div class="paper">
+        <h1 class="title">Hola<br><span>Car</span></h1>
+        <p class="subtitle">¿Quieres ver tu regalo? <span class="date">• 30/08</span></p>
+        <div class="cta-row">
+          <button class="btn primary" id="btn-yes">SÍ, POR FAVOR</button>
+          <button class="btn ghost" id="btn-no">NO, GRACIAS</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-menu">
+      <header class="topbar"><button class="back" data-go="screen-landing">← Atrás</button><h2>¡Esto es para ti!</h2><p class="tiny">Hecho con amor por Anita.</p></header>
+      <div class="grid">
+        <button class="card" data-go="screen-gallery"><div class="icon i-photo"></div><span>Recuerdos</span></button>
+        <button class="card" data-go="screen-flowers"><div class="icon i-bouquet"></div><span>Flores</span></button>
+        <button class="card" data-go="screen-letter"><div class="icon i-letter"></div><span>Carta</span></button>
+        <button class="card" data-go="screen-secret"><div class="icon i-lock"></div><span>Secreto</span></button>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-gallery">
+      <header class="topbar"><button class="back" data-go="screen-menu">← Menú</button><h2>Nuestros recuerdos</h2></header>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <section class="screen" id="screen-flowers">
+      <header class="topbar"><button class="back" data-go="screen-menu">← Menú</button><h2>Un ramo para ti</h2></header>
+      <div class="bouquet-wrap">
+        <svg class="bouquet fancy" viewBox="0 0 260 320" role="img" aria-label="Bouquet">
+          <defs>
+            <linearGradient id="petalPink" x1="0" x2="1">
+              <stop offset="0%" stop-color="#ffb3c1"/>
+              <stop offset="100%" stop-color="#ff6b6b"/>
+            </linearGradient>
+            <linearGradient id="tulipRed" x1="0" x2="1">
+              <stop offset="0%" stop-color="#ff8fa3"/>
+              <stop offset="100%" stop-color="#d62b2b"/>
+            </linearGradient>
+            <linearGradient id="wrapGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#842029"/><stop offset="100%" stop-color="#5a0c12"/>
+            </linearGradient>
+          </defs>
+          <path d="M30 200 L230 200 L200 300 L60 300 Z" class="wrap"/>
+          <path d="M70 235 Q130 255 190 235" class="ribbon"/>
+          <g class="stems">
+            <path d="M95 200 C90 170, 100 140, 120 115"/>
+            <path d="M130 200 C130 170, 150 140, 165 120"/>
+            <path d="M160 200 C170 170, 160 145, 145 120"/>
+            <path d="M75 200 C70 170, 85 150, 110 130"/>
+            <path d="M185 200 C190 170, 180 145, 160 120"/>
+          </g>
+          <g class="leaves">
+            <path d="M110 170 C80 160, 80 210, 110 200 Z"/>
+            <path d="M150 175 C185 165, 185 210, 150 200 Z"/>
+          </g>
+          <g class="flowers">
+            <g class="rose f1">
+              <path d="M120 110
+                       c-18 -8 -18 18 0 10
+                       c-10 14 14 14 10 2
+                       c10 8 18 -10 2 -12 Z" class="petal"/>
+              <circle cx="125" cy="114" r="3" class="center"/>
+            </g>
+            <g class="tulip f2">
+              <path d="M165 120
+                       c-12 -18 -28 6 -20 20
+                       c6 12 20 12 26 0
+                       c8 -16 -6 -36 -6 -20 Z" class="tulipPetal"/>
+            </g>
+            <g class="rose f3">
+              <path d="M140 115
+                       c-18 -8 -18 18 0 10
+                       c-10 14 14 14 10 2
+                       c10 8 18 -10 2 -12 Z" class="petal"/>
+              <circle cx="145" cy="119" r="3" class="center"/>
+            </g>
+            <g class="tulip f4">
+              <path d="M110 125
+                       c-12 -18 -28 6 -20 20
+                       c6 12 20 12 26 0
+                       c8 -16 -6 -36 -6 -20 Z" class="tulipPetal"/>
+            </g>
+          </g>
+        </svg>
+        <button class="btn primary" id="btn-bloom">Destapar ✨</button>
+      </div>
+      <p class="tiny centered">Te mereces flores todos los días.</p>
+    </section>
+
+    <section class="screen" id="screen-letter">
+      <header class="topbar"><button class="back" data-go="screen-menu">← Menú</button><h2>Carta abierta</h2></header>
+      <article class="paper letter" id="letter">No soy de las que creen en las coincidencias, yo soy de las que creen que todo pasa por algo. Siento que todas las decisiones que tomamos nos llevan justo donde tenemos que estar. 
+Así que, a pesar de que el camino no haya sido fácil, agradezco haber tomado cada decisión que tomé porque me llevaron a ti. Me llevó a estar en el mismo país, ciudad, universidad y misma aula donde nos conocimos, donde conocí al que hoy es el amor de mis vidas. 
+Enamorarme de ti fue fácil, no se sintió apresurado ni equivocado. Enamorarme de ti se sintió como caminar y entrar a casa, a mi hogar, donde me siento segura, cálida y amada. 
+Eres la persona con la que siempre soñé. Haces que la vida se vea más bonita y llevadera. Haces que los días malos se conviertan en buenos con tan solo un abrazo y unos chistes. Haces que en mi cara se dibuje una sonrisa cada vez que me llega un mensaje tuyo y haces que me quiera levantar cada mañana por el simple hecho de que estamos un día más cerca de poder despertar juntos.
+Gracias por aparecer en mi vida y quedarte. 
+Gracias por encontrar el camino hasta mí en esta vida. 
+Con amor, 
+Tu Cuisc-Anita.</article>
+      <div class="cta-row"><button class="btn" id="btn-typer">Escribir en pantalla</button><button class="btn ghost" id="btn-download">Descargar carta</button></div>
+    </section>
+
+    <section class="screen" id="screen-secret">
+      <header class="topbar"><button class="back" data-go="screen-menu">← Menú</button><h2>Rincón secreto</h2></header>
+      <div class="paper">
+        <p class="centered">Escribe la palabra mágica para desbloquear una sorpresa:</p>
+        <form id="secret-form" class="secret">
+          <input id="secret-input" placeholder="pista: panda" aria-label="Contraseña secreta"/>
+          <button class="btn primary" type="submit">Desbloquear</button>
+        </form>
+        <div id="secret-result" class="hidden centered">
+          <h3>¡Listo! Desbloqueado 💖</h3>
+          <p class="tiny">Tu álbum especial está aquí:</p>
+          <a class="btn" id="surprise-link" href="https://web.dotstheapp.com/a?group=2113010&code=qaxgh3c2&dlBy=ana7115&utm_source=guest&utm_medium=share&utm_campaign=guest_memory_album&force_app=1" target="_blank" rel="noopener">Abrir sorpresa</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="lightbox"><img alt="Recuerdo" id="lightbox-img"/><button id="lightbox-close" aria-label="Cerrar">×</button></dialog>
+  <script src="script.js"></script>
+</body></html>
